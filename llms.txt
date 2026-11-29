@@ -1,0 +1,21 @@
+# Loupe
+
+> Loupe is a free, read-only crypto wallet tracker and scam checker for Windows. Paste any public wallet address to see what it holds, spot scam tokens, review token approvals and check an address against a database of reported scams. No seed phrase, no private key, no account.
+
+Loupe is a watch-only desktop app (Tauri, React, Rust). It reads public blockchain data for Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain and Solana. It cannot move money. The app is available in 10 languages and updates itself from its own update server using signed updates.
+
+## What it does
+- Wallet tracking: total value, every token, share of the portfolio, activity feed and desktop alerts.
+- Token safety check: honeypots, unsellable tokens, high taxes, very low liquidity, new pools, risky contract powers.
+- Token approvals check: lists apps allowed to spend a wallet's tokens, risky and unlimited approvals first, with a link to Revoke.cash to remove them.
+- Address check: asks a public database of reported scam addresses before you send money.
+- Privacy mode (blur amounts), PIN lock with auto-lock, CSV import and export, backup and restore.
+
+## Docs
+- [README (English)](README.md): features, screenshot tour with numbered markers, install, FAQ
+- [README in other languages](docs/readme/): Español, Français, Deutsch, Português, Русский, Türkçe, العربية, 简体中文, 日本語, فارسی
+- [Updates and releases](docs/UPDATES.md): how updates are signed and published from your own server
+- [Optional data server](docs/SERVER.md): read-only blockchain data proxy
+
+## Limits
+Safety results are automatic and can be wrong or late. They are not financial advice. Free public data sources can be slow or unavailable; Loupe then says some data could not load instead of showing a wrong total.
