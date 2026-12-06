@@ -1,6 +1,6 @@
 [package]
 name = "loupe"
-version = "1.3.0"
+version = "1.3.1"
 description = "Loupe — private wallet watcher with built-in scam and risk checks"
 edition = "2021"
 

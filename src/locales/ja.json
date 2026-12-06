@@ -9,7 +9,8 @@
     "refresh": "更新",
     "exportCsv": "CSV に書き出す",
     "yes": "はい",
-    "no": "いいえ"
+    "no": "いいえ",
+    "backToTop": "一番上へ"
   },
   "settings": {
     "title": "設定",

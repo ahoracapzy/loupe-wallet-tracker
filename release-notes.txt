@@ -1,1 +1,1 @@
-Loupe 1.3.0: new name and new safety tools. Check a wallet's token approvals, check an address before you send money to it, hide amounts with one click, lock the app automatically, and import or export your wallet list. Links now open in your normal browser.
+Loupe 1.3.1: Base, Polygon and BNB Chain now load, big Ethereum wallets load faster, a Back to top button, and the holdings table fits smaller windows.

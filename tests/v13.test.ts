@@ -10,6 +10,7 @@ import { isWebUrl } from "@/lib/links";
 import { isBackupApp } from "@/lib/db";
 import { EXAMPLE_WALLETS } from "@/lib/examples";
 import { detectAddressKind } from "@/lib/chains";
+import { parseAddressInfo, parseTokenBalances } from "@/services/blockscout";
 
 const OWNER = "0xd8da6bf26964af9d7eed9e03e53415d37aa96045";
 const SPENDER_OK = "0x000000000022d473030f116ddee9f6b43ac78ba3";
@@ -244,5 +245,23 @@ describe("translations", () => {
   it("never mentions the old product name anywhere people can read it", () => {
     const oldName = new RegExp(["zi", "mo"].join(""), "i");
     for (const code of codes) expect(fs.readFileSync(path.join(dir, `${code}.json`), "utf8"), code).not.toMatch(oldName);
+  });
+});
+
+describe("answers the Loupe server builds from a second data source", () => {
+  it("the app reads them exactly like Blockscout answers", () => {
+    const coin = parseAddressInfo({ coin_balance: "1000000000000000000", exchange_rate: "3000.5" });
+    expect(coin).toEqual({ nativeAmount: 1, nativePriceUsd: 3000.5 });
+    expect(parseAddressInfo({ coin_balance: "0", exchange_rate: null })).toEqual({ nativeAmount: 0, nativePriceUsd: null });
+    const { tokens, nextPage } = parseTokenBalances({
+      items: [
+        { token: { address_hash: "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", decimals: "6", name: "USD Coin", symbol: "USDC", exchange_rate: "1.0", type: "ERC-20" }, value: "100000000" },
+        { token: { address_hash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", decimals: "18", name: null, symbol: null, exchange_rate: null, type: "ERC-20" }, value: "1000" },
+      ],
+      next_page_params: null,
+    });
+    expect(nextPage).toBeNull();
+    expect(tokens[0]).toMatchObject({ symbol: "USDC", amount: 100, priceUsd: 1 });
+    expect(tokens[1]).toMatchObject({ symbol: "???", priceUsd: null });
   });
 });

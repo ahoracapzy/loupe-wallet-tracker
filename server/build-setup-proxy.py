@@ -48,27 +48,42 @@ while ss -ltn 2>/dev/null | awk '{print $4}' | grep -qE "[:.]${PORT}$"; do PORT=
 echo "   Local port: $PORT"
 
 echo "==> 2/4 Keys (typed here; saved only on this server; nothing is shown on screen)"
-OLD_B=""; OLD_A=""
+OLD_B=""; OLD_A=""; OLD_C=""
 if [ -f "$ENV" ]; then
   OLD_B="$(grep -m1 '^BLOCKSCOUT_KEY=' "$ENV" | cut -d= -f2- || true)"
   OLD_A="$(grep -m1 '^ANKR_KEY=' "$ENV" | cut -d= -f2- || true)"
+  OLD_C="$(grep -m1 '^ALCHEMY_KEY=' "$ENV" | cut -d= -f2- || true)"
 fi
 read -r -s -p "Blockscout key (starts with proapi_). Press Enter to keep the saved one: " NEW_B; echo
-read -r -s -p "Ankr key (or the whole Ankr link). Press Enter to keep the saved one: " NEW_A; echo
+read -r -s -p "Ankr key or the whole Ankr link (covers Base, Polygon, BNB Chain and Solana). Press Enter to keep the saved one: " NEW_A; echo
+read -r -s -p "Alchemy key (optional backup source). Press Enter to keep or skip: " NEW_C; echo
+# Remove invisible characters, and understand an Ankr link even if it was pasted at the wrong question.
+NEW_B="$(printf '%s' "$NEW_B" | tr -d '[:space:]')"
+NEW_A="$(printf '%s' "$NEW_A" | tr -d '[:space:]')"
+NEW_C="$(printf '%s' "$NEW_C" | tr -d '[:space:]')"
+case "$NEW_B" in *ankr.com*) [ -z "$NEW_A" ] && NEW_A="$NEW_B"; NEW_B="" ;; esac
+case "$NEW_C" in *ankr.com*) [ -z "$NEW_A" ] && NEW_A="$NEW_C"; NEW_C="" ;; esac
 NEW_B="${NEW_B:-$OLD_B}"
 NEW_A="${NEW_A:-$OLD_A}"
-NEW_A="${NEW_A##*/}"
-for value in "$NEW_B" "$NEW_A"; do
-  if [ -n "$value" ] && ! printf '%s' "$value" | grep -qE '^[A-Za-z0-9_.-]+$'; then
-    echo "A key contains unexpected characters. Nothing was saved. Run again and paste only the key."; exit 1
-  fi
+NEW_A="${NEW_A%%\?*}"; NEW_A="${NEW_A%/}"; NEW_A="${NEW_A##*/}"
+NEW_C="${NEW_C:-$OLD_C}"
+BAD=""
+for pair in "Blockscout:$NEW_B" "Ankr:$NEW_A" "Alchemy:$NEW_C"; do
+  name="${pair%%:*}"; value="${pair#*:}"
+  if [ -n "$value" ] && ! printf '%s' "$value" | grep -qE '^[A-Za-z0-9_.-]+$'; then BAD="$BAD $name"; fi
 done
+if [ -n "$BAD" ]; then
+  echo "The key for$BAD has characters a key never contains. Nothing was saved."
+  echo "Run again; paste the Ankr link only at the Ankr question and just press Enter at the other two."
+  exit 1
+fi
 umask 077
-printf 'BLOCKSCOUT_KEY=%s\nANKR_KEY=%s\nLOUPE_PROXY_PORT=%s\n' "$NEW_B" "$NEW_A" "$PORT" > "$ENV"
+printf 'BLOCKSCOUT_KEY=%s\nANKR_KEY=%s\nALCHEMY_KEY=%s\nLOUPE_PROXY_PORT=%s\n' "$NEW_B" "$NEW_A" "$NEW_C" "$PORT" > "$ENV"
 chown root:loupeproxy "$ENV"
 chmod 640 "$ENV"
 [ -n "$NEW_B" ] && echo "   Blockscout key: saved" || echo "   Blockscout key: not set (Ethereum-style networks will use the slower public sites)"
-[ -n "$NEW_A" ] && echo "   Ankr key: saved" || echo "   Ankr key: not set (Solana will use a free public provider)"
+[ -n "$NEW_A" ] && echo "   Ankr key: saved" || echo "   Ankr key: not set (Solana uses a free public provider; Base, Polygon and BNB Chain need Ankr or Alchemy)"
+[ -n "$NEW_C" ] && echo "   Alchemy key: saved" || echo "   Alchemy key: not set (optional)"
 
 echo "==> 3/4 Background service"
 cat > /etc/systemd/system/loupe-proxy.service <<'UNIT'
@@ -152,7 +167,7 @@ echo "On this server:  $LOCAL"
 echo "From outside:    ${OUTSIDE:-could not open https://$DOMAIN/api/health}"
 echo
 case "$OUTSIDE" in
-  *'"solana"'*) echo "DONE. The Loupe proxy works. (\"evm\": true means the Blockscout key is active.)" ;;
+  *'"solana"'*) echo "DONE. The Loupe proxy works. (\"evm\": true means a key for Ethereum-style networks is active, \"multichain\": true means Base, Polygon and BNB Chain are covered.)" ;;
   *) echo "The proxy runs, but the website address does not reach it yet. Send this screen to Claude."; exit 1 ;;
 esac
 '''

@@ -9,7 +9,8 @@
     "refresh": "Actualizar",
     "exportCsv": "Exportar CSV",
     "yes": "Sí",
-    "no": "No"
+    "no": "No",
+    "backToTop": "Volver arriba"
   },
   "settings": {
     "title": "Ajustes",

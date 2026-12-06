@@ -9,7 +9,8 @@
     "refresh": "Yenile",
     "exportCsv": "CSV olarak dışa aktar",
     "yes": "Evet",
-    "no": "Hayır"
+    "no": "Hayır",
+    "backToTop": "Başa dön"
   },
   "settings": {
     "title": "Ayarlar",

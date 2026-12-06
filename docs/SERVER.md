@@ -31,3 +31,11 @@ A person can still add their own Blockscout key in Settings; then the app talks 
 ## Limits worth knowing
 Blockscout's free key allows about 10 requests per second. The proxy caches for 45 seconds and limits each visitor
 to 240 requests per minute. If the project grows a lot, create more keys (3 are free) or move to a paid plan.
+
+
+## Keys the server can use
+- `BLOCKSCOUT_KEY` (free): Ethereum, Optimism and Arbitrum. Base and Polygon need a paid Blockscout plan, and BNB Chain is not offered at all.
+- `ANKR_KEY` (Ankr account, key or the whole link): covers every Ethereum-style network through Ankr's multi-chain API, takes over when Blockscout is slow or unavailable, and is also used for Solana.
+- `ALCHEMY_KEY` (optional, free account at dashboard.alchemy.com): a second backup for the same networks.
+
+`setup-proxy.sh` asks for the three keys; pressing Enter keeps what is already saved. The health address (`/api/health`) shows which sources are active.

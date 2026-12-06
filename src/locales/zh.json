@@ -9,7 +9,8 @@
     "refresh": "刷新",
     "exportCsv": "导出 CSV",
     "yes": "是",
-    "no": "否"
+    "no": "否",
+    "backToTop": "回到顶部"
   },
   "settings": {
     "title": "设置",

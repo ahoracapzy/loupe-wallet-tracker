@@ -197,8 +197,8 @@ export function AddressPage() {
                   <th className="px-2 py-2 text-end font-normal">{t("address.amount")}</th>
                   <th className="px-2 py-2 text-end font-normal">{t("address.price")}</th>
                   <th className="px-2 py-2 text-end font-normal">{t("address.value")}</th>
-                  <th className="hidden px-2 py-2 text-end font-normal lg:table-cell">{t("address.share")}</th>
-                  <th className="hidden px-2 py-2 text-end font-normal lg:table-cell">{t("address.liquidity")}</th>
+                  <th className="hidden px-2 py-2 text-end font-normal 2xl:table-cell">{t("address.share")}</th>
+                  <th className="hidden px-2 py-2 text-end font-normal xl:table-cell">{t("address.liquidity")}</th>
                   <th className="px-2 py-2 text-start font-normal">{t("address.safety")}</th>
                 </tr>
               </thead>
@@ -231,8 +231,8 @@ export function AddressPage() {
                         <td className="sensitive px-2 py-2.5 text-end text-ink" dir="ltr">{formatTokenAmount(h.amount, language)}</td>
                         <td className="sensitive px-2 py-2.5 text-end text-muted" dir="ltr">{h.priceUsd === null ? "—" : formatPrice(h.priceUsd, language)}</td>
                         <td className="sensitive px-2 py-2.5 text-end font-medium text-ink" dir="ltr">{h.valueUsd === null ? "—" : formatCurrency(h.valueUsd, "USD", language)}</td>
-                        <td className="sensitive hidden px-2 py-2.5 text-end text-muted lg:table-cell" dir="ltr">{h.valueUsd === null ? "—" : `${(shares[i] ?? 0).toFixed(1)}%`}</td>
-                        <td className="hidden px-2 py-2.5 text-end text-muted lg:table-cell" dir="ltr">
+                        <td className="sensitive hidden px-2 py-2.5 text-end text-muted 2xl:table-cell" dir="ltr">{h.valueUsd === null ? "—" : `${(shares[i] ?? 0).toFixed(1)}%`}</td>
+                        <td className="hidden px-2 py-2.5 text-end text-muted xl:table-cell" dir="ltr">
                           {h.tokenAddress === null ? "—" : h.liquidityUsd === null ? "—" : formatAxisCurrency(h.liquidityUsd, "USD", language)}
                         </td>
                         <td className="px-2 py-2.5">

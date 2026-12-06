@@ -9,7 +9,8 @@
     "refresh": "Обновить",
     "exportCsv": "Экспорт в CSV",
     "yes": "Да",
-    "no": "Нет"
+    "no": "Нет",
+    "backToTop": "Наверх"
   },
   "settings": {
     "title": "Настройки",

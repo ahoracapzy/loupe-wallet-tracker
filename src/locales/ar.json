@@ -9,7 +9,8 @@
     "refresh": "تحديث",
     "exportCsv": "تصدير CSV",
     "yes": "نعم",
-    "no": "لا"
+    "no": "لا",
+    "backToTop": "العودة إلى الأعلى"
   },
   "settings": {
     "title": "الإعدادات",

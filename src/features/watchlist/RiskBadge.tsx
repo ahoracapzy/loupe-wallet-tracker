@@ -29,7 +29,7 @@ export function RiskBadge({ risk }: { risk: RiskAssessment }) {
   const Icon = style.icon;
   return (
     <span
-      className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium", style.className)}
+      className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium", style.className)}
     >
       <Icon className="h-3 w-3" />
       {t(`risk.${risk.level}`)}
