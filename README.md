@@ -10,7 +10,7 @@
 
 > See what is really in any crypto wallet, and spot scam tokens and risky approvals before they cost you money. Read-only: no seed phrase, no account.
 
-**Loupe** is a free, private desktop app for Windows that lets you watch any public crypto wallet (Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain and Solana). It shows what a wallet holds, warns you about scam tokens (honeypots, fake tokens, almost no liquidity), lists the token approvals that could let a scammer drain a wallet, and checks an address against a public database of reported scams before you send money. It is a **read-only, watch-only wallet tracker**: you only paste a public address, so there is no seed phrase, no private key and no "connect wallet" button.
+**Loupe** is a free, private desktop app for Windows that lets you watch any public crypto wallet (Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain and Solana). It shows what a wallet holds, warns you about scam tokens (honeypots, fake tokens, almost no liquidity), lists the token approvals that could let a scammer drain a wallet, and checks an address against a public database of reported scams before you send money. It is a **read-only, watch-only wallet tracker**: you only paste a public address, so there is no seed phrase, no private key and no "connect wallet" button. Think of it as a free wallet tracker, scam token scanner and token approval checker in one desktop app, with no sign-up.
 
 ## Why Loupe
 
@@ -240,6 +240,18 @@ It is free and has no ads. The source code is public in this repository.
 ### Is it safe to paste my wallet address into the app?
 
 Wallet addresses are public on blockchains. Loupe sends them only to the data services listed above to read the balances, and the Loupe server keeps no log. If you are very privacy-conscious, use a VPN.
+
+### What is a watch-only wallet?
+
+A watch-only wallet lets you view the balances and activity of an address using only its public address. It cannot send funds, because it never has a private key or seed phrase. Loupe works this way.
+
+### How is Loupe different from Revoke.cash, Etherscan or Zerion?
+
+Loupe is a free desktop app that puts a watch-only wallet tracker, a scam token scanner, a token approval checker and a scam address check in one place, with no sign-up and no wallet connection. Revoke.cash and the Etherscan approval checker are web tools that can also remove approvals once you connect your own wallet; Loupe only reads, so it links to Revoke.cash for that last step. Portfolio services such as Zerion run in the browser or in their own apps, while Loupe keeps your list of wallets on your own computer.
+
+### Can Loupe revoke approvals or recover stolen funds?
+
+No. Loupe only reads public data, so it can show risky approvals and scam tokens but it cannot change anything on the blockchain. To remove an approval, use Revoke.cash with your own wallet. If you think a wallet was compromised, move what is left to a new wallet and revoke the old approvals.
 
 ## Supported networks
 

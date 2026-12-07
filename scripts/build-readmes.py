@@ -91,6 +91,9 @@ def build(code, data, all_data):
     for q, a in d["faq"]:
         body.append(f"### {q}\n")
         body.append(a + "\n")
+    for q, a in d.get("faq_extra", []):
+        body.append(f"### {q}\n")
+        body.append(a + "\n")
     body.append(f"## {d['nets_h']}\n")
     body.append(d["nets"] + "\n")
     body.append(f"## {d['disc_h']}\n")
